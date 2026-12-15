@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Pump | Lịch sử dữ liệu & cảnh báo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- ICON TAM THOI: Font Awesome CDN. Co the thay class fa-solid/fa-regular bang bo icon rieng cua du an. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="history">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html"><span class="brand-mark"><i class="fa-solid fa-droplet"></i></span><span class="brand-name">Smart Pump<small>IoT Monitoring</small></span></a>
+      <nav class="side-nav" aria-label="Điều hướng chính">
+        <a class="nav-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Tổng quan</span></a>
+        <a class="nav-link active" href="alert_history.html"><i class="fa-solid fa-chart-line"></i><span>Lịch sử dữ liệu & cảnh báo</span></a>
+        <a class="nav-link" href="settings_profile.html"><i class="fa-solid fa-gear"></i><span>Cài đặt & hồ sơ</span></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="live-dot"></span><span id="sidebarConnection">Đang khởi tạo...</span></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="topbar-left"><div class="connection-pill" id="connectionPill"><span class="live-dot"></span><span id="connectionText">Đang kết nối...</span></div><span class="topbar-divider"></span><div class="clock-line"><i class="fa-regular fa-clock"></i><span>Thời gian thực:</span><strong id="liveClock">--:--:--</strong><span class="clock-date" id="liveDate">--/--/----</span></div></div><a class="user-menu" href="settings_profile.html"><span class="user-avatar"><i class="fa-solid fa-user"></i></span><span id="headerUserName">Người dùng</span><i class="fa-solid fa-chevron-down"></i></a></header>
+      <div class="page-content">
+        <section class="page-title-row"><div><p class="eyebrow">DATA & EVENT MANAGEMENT</p><h1>Lịch sử dữ liệu và cảnh báo</h1><p class="page-description">Theo dõi các sự kiện, cảnh báo và trạng thái vận hành đã được hệ thống ghi nhận.</p></div><button class="btn btn-outline" id="refreshHistoryBtn"><i class="fa-solid fa-rotate"></i> Làm mới</button></section>
+        <section class="summary-grid">
+          <article class="summary-card"><span class="summary-icon blue-bg"><i class="fa-solid fa-list-check"></i></span><div><small>Tổng sự kiện</small><strong id="totalEvents">0</strong></div></article>
+          <article class="summary-card"><span class="summary-icon green-bg"><i class="fa-solid fa-circle-check"></i></span><div><small>Bình thường</small><strong id="normalEvents">0</strong></div></article>
+          <article class="summary-card"><span class="summary-icon yellow-bg"><i class="fa-solid fa-triangle-exclamation"></i></span><div><small>Cảnh báo</small><strong id="warningEvents">0</strong></div></article>
+          <article class="summary-card"><span class="summary-icon red-bg"><i class="fa-solid fa-circle-exclamation"></i></span><div><small>Sự cố</small><strong id="faultEvents">0</strong></div></article>
+        </section>
+        <section class="panel history-panel">
+          <div class="panel-header history-header"><div><span class="panel-icon warning"><i class="fa-solid fa-bell"></i></span><h3>Danh sách sự kiện</h3></div><span class="result-count" id="historyResultCount">0 bản ghi</span></div>
+          <div class="filter-row">
+            <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="historySearch" type="search" placeholder="Tìm theo nội dung hoặc mã sự kiện..." /></label>
+            <select id="severityFilter" class="select-dark"><option value="all">Tất cả mức độ</option><option value="info">Thông tin</option><option value="warning">Cảnh báo</option><option value="fault">Sự cố</option></select>
+            <select id="eventFilter" class="select-dark"><option value="all">Tất cả trạng thái</option><option value="NORMAL">NORMAL</option><option value="INLET_STARVATION">INLET_STARVATION</option><option value="OUTLET_RESTRICTION">OUTLET_RESTRICTION</option><option value="FAULT">FAULT</option></select>
+          </div>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>Thời gian</th><th>Mã sự kiện</th><th>Nội dung</th><th>Mức độ</th><th>Hành động</th></tr></thead><tbody id="historyTableBody"><tr><td colspan="5" class="table-empty">Đang tải dữ liệu...</td></tr></tbody></table></div>
+          <div class="table-note">Dữ liệu được đọc từ Firebase Realtime Database. Khi chưa cấu hình Firebase, trang hiển thị dữ liệu minh họa.</div>
+        </section>
+        <footer class="page-footer">Smart Pump Monitoring · Lịch sử dữ liệu và cảnh báo</footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
