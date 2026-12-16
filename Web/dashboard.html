@@ -95,89 +95,110 @@
           </section>
 
           <section class="overview-grid">
-            <div class="status-card status-normal" id="pumpStatusCard">
-              <div class="status-icon" id="pumpStatusIcon">
-                <i class="fa-solid fa-check"></i>
+            <div class="status-pair-grid">
+              <!-- Khung 1: Trạng thái hoạt động của máy bơm -->
+              <div class="status-card status-normal" id="pumpPowerCard">
+                <div class="status-icon" id="pumpPowerIcon">
+                  <i class="fa-solid fa-power-off"></i>
+                </div>
+                <div class="status-text">
+                  <span>Trạng thái máy bơm</span>
+                  <h2 id="pumpPowerText">Đang chờ dữ liệu</h2>
+                  <p id="pumpPowerDescription">
+                    Đang kiểm tra trạng thái vận hành động cơ.
+                  </p>
+                </div>
               </div>
-              <div class="status-text">
-                <span>Trạng thái máy bơm</span>
-                <h2 id="pumpStatusText">Đang chờ dữ liệu</h2>
-                <p id="pumpStatusDescription">
-                  Hệ thống đang kết nối với thiết bị.
-                </p>
+
+              <!-- Khung 2: Trạng thái cảnh báo bất thường -->
+              <div class="status-card status-normal" id="pumpStatusCard">
+                <div class="status-icon" id="pumpStatusIcon">
+                  <i class="fa-solid fa-check"></i>
+                </div>
+                <div class="status-text">
+                  <span>Trạng thái cảnh báo</span>
+                  <h2 id="pumpStatusText">BÌNH THƯỜNG</h2>
+                  <p id="pumpStatusDescription">
+                    Hệ thống đang kết nối với thiết bị.
+                  </p>
+                </div>
               </div>
             </div>
+
             <div class="control-hint">
-              <i class="fa-solid fa-shield-halved"></i
-              ><span
+              <i class="fa-solid fa-shield-halved"></i>
+              <span
                 >Lệnh điều khiển được ESP32 kiểm tra điều kiện an toàn trước khi
                 thực hiện.</span
               >
             </div>
           </section>
+          <section class="metrics-chart-row">
+            <div class="metric-grid" aria-label="Thông số cảm biến">
+              <article class="metric-card metric-blue">
+                <div class="metric-heading">
+                  <span class="metric-icon"
+                    ><i class="fa-solid fa-bolt"></i></span
+                  ><span>Dòng điện (I)</span>
+                </div>
+                <div class="metric-value">
+                  <strong id="currentValue">--</strong><span>A</span>
+                </div>
+                <div class="metric-foot">
+                  <span class="metric-label">INA219</span
+                  ><span class="metric-trend" id="currentTrend">—</span>
+                </div>
+                <div class="sparkline"><canvas id="currentSpark"></canvas></div>
+              </article>
+              <article class="metric-card metric-purple">
+                <div class="metric-heading">
+                  <span class="metric-icon"
+                    ><i class="fa-solid fa-plug"></i></span
+                  ><span>Điện áp (V)</span>
+                </div>
+                <div class="metric-value">
+                  <strong id="voltageValue">--</strong><span>V</span>
+                </div>
+                <div class="metric-foot">
+                  <span class="metric-label">INA219</span
+                  ><span class="metric-trend" id="voltageTrend">—</span>
+                </div>
+                <div class="sparkline"><canvas id="voltageSpark"></canvas></div>
+              </article>
+              <article class="metric-card metric-cyan">
+                <div class="metric-heading">
+                  <span class="metric-icon"
+                    ><i class="fa-solid fa-droplet"></i></span
+                  ><span>Lưu lượng (Q)</span>
+                </div>
+                <div class="metric-value">
+                  <strong id="flowValue">--</strong><span>L/phút</span>
+                </div>
+                <div class="metric-foot">
+                  <span class="metric-label">YF-S201</span
+                  ><span class="metric-trend" id="flowTrend">—</span>
+                </div>
+                <div class="sparkline"><canvas id="flowSpark"></canvas></div>
+              </article>
+              <article class="metric-card metric-orange">
+                <div class="metric-heading">
+                  <span class="metric-icon"
+                    ><i class="fa-solid fa-gauge-high"></i></span
+                  ><span>Áp suất nước (P)</span>
+                </div>
+                <div class="metric-value">
+                  <strong id="pressureValue">--</strong><span>kPa</span>
+                </div>
+                <div class="metric-foot">
+                  <span class="metric-label">MPS20N0040D + HX710B</span
+                  ><span class="metric-trend" id="pressureTrend">—</span>
+                </div>
+                <div class="sparkline">
+                  <canvas id="pressureSpark"></canvas>
+                </div>
+              </article>
+            </div>
 
-          <section class="metric-grid" aria-label="Thông số cảm biến">
-            <article class="metric-card metric-blue">
-              <div class="metric-heading">
-                <span class="metric-icon"><i class="fa-solid fa-bolt"></i></span
-                ><span>Dòng điện (I)</span>
-              </div>
-              <div class="metric-value">
-                <strong id="currentValue">--</strong><span>A</span>
-              </div>
-              <div class="metric-foot">
-                <span class="metric-label">INA219</span
-                ><span class="metric-trend" id="currentTrend">—</span>
-              </div>
-              <div class="sparkline"><canvas id="currentSpark"></canvas></div>
-            </article>
-            <article class="metric-card metric-purple">
-              <div class="metric-heading">
-                <span class="metric-icon"><i class="fa-solid fa-plug"></i></span
-                ><span>Điện áp (V)</span>
-              </div>
-              <div class="metric-value">
-                <strong id="voltageValue">--</strong><span>V</span>
-              </div>
-              <div class="metric-foot">
-                <span class="metric-label">INA219</span
-                ><span class="metric-trend" id="voltageTrend">—</span>
-              </div>
-              <div class="sparkline"><canvas id="voltageSpark"></canvas></div>
-            </article>
-            <article class="metric-card metric-cyan">
-              <div class="metric-heading">
-                <span class="metric-icon"
-                  ><i class="fa-solid fa-droplet"></i></span
-                ><span>Lưu lượng (Q)</span>
-              </div>
-              <div class="metric-value">
-                <strong id="flowValue">--</strong><span>L/phút</span>
-              </div>
-              <div class="metric-foot">
-                <span class="metric-label">YF-S201</span
-                ><span class="metric-trend" id="flowTrend">—</span>
-              </div>
-              <div class="sparkline"><canvas id="flowSpark"></canvas></div>
-            </article>
-            <article class="metric-card metric-orange">
-              <div class="metric-heading">
-                <span class="metric-icon"
-                  ><i class="fa-solid fa-gauge-high"></i></span
-                ><span>Áp suất nước (P)</span>
-              </div>
-              <div class="metric-value">
-                <strong id="pressureValue">--</strong><span>kPa</span>
-              </div>
-              <div class="metric-foot">
-                <span class="metric-label">MPS20N0040D + HX710B</span
-                ><span class="metric-trend" id="pressureTrend">—</span>
-              </div>
-              <div class="sparkline"><canvas id="pressureSpark"></canvas></div>
-            </article>
-          </section>
-
-          <section class="dashboard-middle">
             <article class="panel chart-panel">
               <div class="panel-header">
                 <div>
@@ -203,6 +224,41 @@
               </div>
               <div class="chart-wrap"><canvas id="mainChart"></canvas></div>
             </article>
+          </section>
+
+          <!-- Hàng chứa Đánh giá trạng thái + Lịch sử cảnh báo chung 1 hàng -->
+          <section class="dashboard-bottom">
+            <article class="panel distribution-panel">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-icon cyan"
+                    ><i class="fa-solid fa-chart-pie"></i
+                  ></span>
+                  <h3>Đánh giá trạng thái</h3>
+                </div>
+              </div>
+              <div class="distribution-content">
+                <div class="donut-wrap">
+                  <canvas id="stateChart"></canvas>
+                  <strong id="normalPercent">--</strong>
+                </div>
+                <div class="distribution-legend">
+                  <div>
+                    <i class="legend-dot green"></i><span>Bình thường</span>
+                    <strong id="normalCount">0</strong>
+                  </div>
+                  <div>
+                    <i class="legend-dot yellow"></i><span>Cảnh báo</span>
+                    <strong id="warningCount">0</strong>
+                  </div>
+                  <div>
+                    <i class="legend-dot red"></i><span>Lỗi</span>
+                    <strong id="faultCount">0</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+
             <article class="panel recent-panel">
               <div class="panel-header">
                 <div>
@@ -211,9 +267,9 @@
                   ></span>
                   <h3>Lịch sử cảnh báo gần đây</h3>
                 </div>
-                <a class="text-link" href="alert_history.html"
-                  >Xem tất cả <i class="fa-solid fa-arrow-right"></i
-                ></a>
+                <a class="text-link" href="alert_history.html">
+                  Xem tất cả <i class="fa-solid fa-arrow-right"></i>
+                </a>
               </div>
               <div class="recent-list" id="recentAlerts">
                 <div class="empty-state">
@@ -224,7 +280,8 @@
             </article>
           </section>
 
-          <section class="dashboard-bottom">
+          <!-- Hàng riêng phía dưới cho Thông tin hệ thống -->
+          <section class="dashboard-system">
             <article class="panel system-panel">
               <div class="panel-header">
                 <div>
@@ -237,8 +294,8 @@
               <div class="info-list">
                 <div><span>Thiết bị</span><strong>ESP32 DevKit V1</strong></div>
                 <div>
-                  <span>MQTT / Firebase</span
-                  ><strong id="backendStatus" class="text-success"
+                  <span>MQTT / Firebase</span>
+                  <strong id="backendStatus" class="text-success"
                     >Chưa cấu hình</strong
                   >
                 </div>
@@ -252,36 +309,6 @@
                 </div>
                 <div>
                   <span>Mã trạng thái AI</span><strong id="aiState">--</strong>
-                </div>
-              </div>
-            </article>
-            <article class="panel distribution-panel">
-              <div class="panel-header">
-                <div>
-                  <span class="panel-icon cyan"
-                    ><i class="fa-solid fa-chart-pie"></i
-                  ></span>
-                  <h3>Đánh giá trạng thái</h3>
-                </div>
-              </div>
-              <div class="distribution-content">
-                <div class="donut-wrap">
-                  <canvas id="stateChart"></canvas
-                  ><strong id="normalPercent">--</strong>
-                </div>
-                <div class="distribution-legend">
-                  <div>
-                    <i class="legend-dot green"></i><span>Bình thường</span
-                    ><strong id="normalCount">0</strong>
-                  </div>
-                  <div>
-                    <i class="legend-dot yellow"></i><span>Cảnh báo</span
-                    ><strong id="warningCount">0</strong>
-                  </div>
-                  <div>
-                    <i class="legend-dot red"></i><span>Lỗi</span
-                    ><strong id="faultCount">0</strong>
-                  </div>
                 </div>
               </div>
             </article>

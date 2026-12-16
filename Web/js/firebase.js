@@ -8,7 +8,7 @@
  * metadata    : thong tin khoi tao (created_at)
  * telemetry   : du lieu cam bien realtime tu ESP32
  * status      : trang thai van hanh (state, pump_on, estop_active, last_seen)
- * fault_logs  : lich su su co, moi muc la 1 push_id (code, message, timestamp)
+ * fault_logs  : lich su su co, moi muc la 1 push_id (code, message, severity, action, timestamp)
  *
  * Khong dat Firebase Admin SDK private key hoac database secret trong file nay.
  */
@@ -59,6 +59,7 @@ if (configReady) {
 export const isFirebaseConfigured = () => Boolean(db);
 export const getFirebaseInitError = () => initError;
 export const getDeviceRootPath = () => ROOT_PATH;
+
 function requireDb() {
   if (!db)
     throw new Error(
@@ -71,7 +72,6 @@ function requireDb() {
 // KHOI TAO CAY DU LIEU FIREBASE
 // ===========================================
 
-// Gia tri mac dinh cua tung nhanh (tru fault_logs, xem ben duoi)
 function buildDefaultTree() {
   return {
     // predicted_class: -1 NO_DATA, 0 NORMAL, 1 INLET_STARVATION, 2 OUTLET_RESTRICTION
@@ -111,15 +111,6 @@ function buildDefaultTree() {
   };
 }
 
-/**
- * Tao cay du lieu trong 1 lan ghi duy nhat (multi-path update).
- * - Mac dinh chi tao nhanh CHUA CO, khong ghi de du lieu dang chay.
- * - options.overwrite = true : dat lai 5 nhanh mac dinh ve gia tri ban dau
- *   (KHONG xoa fault_logs).
- * - options.seedFaultLog = true : them 1 muc "SYSTEM_INIT" vao fault_logs,
- *   vi Realtime Database khong luu nhanh rong nen khong co muc nao thi
- *   nhanh fault_logs se khong hien tren Console.
- */
 export async function initializeDeviceTree({
   overwrite = false,
   seedFaultLog = true,
@@ -154,7 +145,9 @@ export async function initializeDeviceTree({
       const pushId = push(logsRef).key;
       updates[`${ROOT_PATH}/fault_logs/${pushId}`] = {
         code: "SYSTEM_INIT",
-        message: "Khoi tao co so du lieu",
+        message: "Khởi tạo cơ sở dữ liệu",
+        severity: "info",
+        action: "Hệ thống sẵn sàng",
         timestamp: Date.now(),
       };
       created.push("fault_logs");
@@ -182,7 +175,6 @@ function listen(path, callback, onError, fallback, mapper = (v) => v) {
   );
 }
 
-// Trang thai ket noi Realtime Database: .info/connected
 export function listenToConnection(callback, onError = console.error) {
   return onValue(
     ref(requireDb(), ".info/connected"),
@@ -190,23 +182,23 @@ export function listenToConnection(callback, onError = console.error) {
     onError,
   );
 }
-// Cam bien: telemetry
+
 export function listenToTelemetry(callback, onError = console.error) {
   return listen(`${ROOT_PATH}/telemetry`, callback, onError, null);
 }
-// Trang thai van hanh: status
+
 export function listenToStatus(callback, onError = console.error) {
   return listen(`${ROOT_PATH}/status`, callback, onError, null);
 }
-// Ket qua AI: ai_result
+
 export function listenToAiResult(callback, onError = console.error) {
   return listen(`${ROOT_PATH}/ai_result`, callback, onError, null);
 }
-// Lenh va phan hoi: control (gom ca ack)
+
 export function listenToControl(callback, onError = console.error) {
   return listen(`${ROOT_PATH}/control`, callback, onError, null);
 }
-// Lich su su co: N muc moi nhat (mac dinh 50), tra ve mang moi -> cu
+
 export function listenToFaultLogs(
   callback,
   onError = console.error,
@@ -225,16 +217,13 @@ export function listenToFaultLogs(
   );
 }
 
-// Lich su mau do: history (nhanh tuy chon, cay moi khong tao san; neu chua co thi tra ve {})
 export function listenToHistory(callback, onError = console.error) {
   return listen(`${ROOT_PATH}/history`, callback, onError, {});
 }
 
-// Alias de cac file cu van chay: latest -> telemetry, events -> fault_logs
 export const listenToLatest = listenToTelemetry;
 export const listenToEvents = listenToFaultLogs;
 
-// ESP32 coi la ONLINE neu last_seen (Unix ms) moi hon timeoutMs
 export function isDeviceOnline(lastSeen, timeoutMs = 15000) {
   return Number(lastSeen) > 0 && Date.now() - Number(lastSeen) < timeoutMs;
 }
@@ -243,7 +232,6 @@ export function isDeviceOnline(lastSeen, timeoutMs = 15000) {
 // GHI DU LIEU
 // ===========================================
 
-// Web ghi lenh tai control. ESP32 phai subscribe, tu kiem tra an toan roi ghi control/ack.
 export async function sendPumpCommand(command) {
   if (!["START", "STOP", "RESET_FAULT"].includes(command))
     throw new Error("Lenh dieu khien khong hop le.");
@@ -255,18 +243,29 @@ export async function sendPumpCommand(command) {
   });
 }
 
-// Them 1 su co vao fault_logs (ESP32 cung ghi cung dinh dang: code, message, timestamp)
-export async function appendFaultLog(code, message) {
+// Them 1 canh bao / su co vao fault_logs kem severity va action
+export async function appendFaultLog(
+  code,
+  message,
+  severity = "warning",
+  action = "Đã ghi nhận cảnh báo",
+) {
   await push(ref(requireDb(), `${ROOT_PATH}/fault_logs`), {
     code,
     message,
+    severity,
+    action,
     timestamp: Date.now(),
   });
 }
-export const appendDashboardEvent = ({ code = "EVENT", message = "" }) =>
-  appendFaultLog(code, message);
 
-// Luu nguong canh bao (nhanh settings chi duoc tao khi goi ham nay)
+export const appendDashboardEvent = ({
+  code = "EVENT",
+  message = "",
+  severity = "info",
+  action = "Đã ghi nhận",
+}) => appendFaultLog(code, message, severity, action);
+
 export async function saveDeviceThresholds(thresholds) {
   await set(ref(requireDb(), `${ROOT_PATH}/settings/thresholds`), {
     ...thresholds,
