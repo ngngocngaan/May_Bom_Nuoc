@@ -383,6 +383,23 @@ h1 {
 .overview-grid {
   margin-bottom: 16px;
 }
+/* Chia 2 khung Trạng thái máy bơm và Cảnh báo nằm ngang hàng */
+.status-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.status-pair-grid .status-card {
+  height: 100%;
+}
+
+@media (max-width: 760px) {
+  .status-pair-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .status-card {
   min-height: 110px;
   display: flex;
@@ -483,7 +500,7 @@ h1 {
 }
 .metric-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin: 16px 0;
 }
@@ -563,6 +580,38 @@ h1 {
 }
 .metric-trend {
   color: var(--green);
+}
+/* Trạng thái cảnh báo vượt ngưỡng trên khung cảm biến */
+.metric-card {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.metric-card.is-alert {
+  border-color: rgba(255, 76, 91, 0.78);
+  background: linear-gradient(
+    145deg,
+    rgba(110, 26, 46, 0.88),
+    rgba(52, 18, 36, 0.94)
+  );
+  box-shadow:
+    0 0 0 1px rgba(255, 76, 91, 0.35),
+    0 12px 28px rgba(255, 76, 91, 0.18);
+}
+
+.metric-card.is-alert .metric-value strong {
+  color: #ff7a85;
+}
+
+.metric-trend.is-alert {
+  color: #ff7a85;
+  font-weight: 700;
+}
+
+.metric-trend.is-muted {
+  color: var(--muted);
 }
 .sparkline {
   height: 34px;
@@ -1129,6 +1178,109 @@ h1 {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+/* Khối chứa 4 cảm biến (2x2) ngang hàng với Biểu đồ chính */
+.metrics-chart-row {
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(0, 1.35fr);
+  gap: 14px;
+  align-items: stretch;
+  margin: 16px 0 14px;
+}
+
+.metrics-chart-row .metric-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+/* Giúp khung biểu đồ tự giãn chiều cao bằng đúng 2 hàng cảm biến */
+.metrics-chart-row .chart-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.metrics-chart-row .chart-wrap {
+  flex: 1;
+  min-height: 240px;
+  height: auto;
+}
+
+/* Chia lại hàng dưới thành 3 cột đều cho Cảnh báo + Hệ thống + Trạng thái */
+/* Hàng chung cho Đánh giá trạng thái (trái) và Lịch sử cảnh báo (phải) */
+.dashboard-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 14px;
+  align-items: stretch;
+  margin-top: 14px;
+}
+
+/* Căn giữa đẹp biểu đồ tròn khi kéo bằng chiều cao với bảng lịch sử */
+.distribution-panel {
+  display: flex;
+  flex-direction: column;
+}
+.distribution-content {
+  flex: 1;
+}
+
+/* Khối Thông tin hệ thống nằm ngang gọn gàng ở hàng dưới */
+.dashboard-system {
+  margin-top: 14px;
+}
+
+.dashboard-system .info-list {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dashboard-system .info-list > div {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 14px;
+  border-bottom: 0;
+  border-radius: 12px;
+  background: rgba(11, 29, 57, 0.55);
+  border: 1px solid rgba(139, 171, 219, 0.12);
+}
+
+.dashboard-system .info-list strong {
+  text-align: left;
+  font-size: 12px;
+}
+
+/* Responsive cho tablet và điện thoại */
+@media (max-width: 1120px) {
+  .dashboard-bottom {
+    grid-template-columns: 1fr 1.2fr;
+  }
+  .dashboard-system .info-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-bottom {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-system .info-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Màn hình nhỏ hơn 1120px tự xếp dọc để biểu đồ không bị bóp hẹp */
+@media (max-width: 1120px) {
+  .metrics-chart-row {
+    grid-template-columns: 1fr;
+  }
+  .metrics-chart-row .chart-wrap {
+    height: 250px;
+  }
+  .dashboard-bottom {
+    grid-template-columns: 1fr 1fr;
   }
 }
 @media (max-width: 1120px) {
