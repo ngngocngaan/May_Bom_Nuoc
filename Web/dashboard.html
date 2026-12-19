@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1730" />
+    <title>Smart Pump | Tổng quan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- ICON TAM THOI: Font Awesome CDN. Co the thay class fa-solid/fa-regular bang bo icon rieng cua du an. -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  </head>
+  <body data-page="dashboard">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="dashboard.html">
+          <span class="brand-mark"><i class="fa-solid fa-droplet"></i></span>
+          <span class="brand-name"
+            >Smart Pump<small>IoT Monitoring</small></span
+          >
+        </a>
+        <nav class="side-nav" aria-label="Điều hướng chính">
+          <a class="nav-link active" href="dashboard.html"
+            ><i class="fa-solid fa-house"></i><span>Tổng quan</span></a
+          >
+          <a class="nav-link" href="alert_history.html"
+            ><i class="fa-solid fa-chart-line"></i
+            ><span>Lịch sử dữ liệu & cảnh báo</span></a
+          >
+          <a class="nav-link" href="settings_profile.html"
+            ><i class="fa-solid fa-gear"></i><span>Cài đặt & hồ sơ</span></a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <span class="live-dot"></span>
+          <span id="sidebarConnection">Đang khởi tạo...</span>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <div class="connection-pill" id="connectionPill">
+              <span class="live-dot"></span
+              ><span id="connectionText">Đang kết nối...</span>
+            </div>
+            <span class="topbar-divider"></span>
+            <div class="clock-line">
+              <i class="fa-regular fa-clock"></i><span>Thời gian thực:</span
+              ><strong id="liveClock">--:--:--</strong
+              ><span class="clock-date" id="liveDate">--/--/----</span>
+            </div>
+          </div>
+          <a class="user-menu" href="settings_profile.html"
+            ><span class="user-avatar"><i class="fa-solid fa-user"></i></span
+            ><span id="headerUserName">Người dùng</span
+            ><i class="fa-solid fa-chevron-down"></i
+          ></a>
+        </header>
+
+        <div class="page-content">
+          <section class="hero-row">
+            <div class="hero-copy">
+              <!-- THAY ẢNH MINH HỌA: thay khối .hero-illustration bằng <img src="assets/pump-hero.png" alt="Máy bơm nước"> -->
+              <div class="hero-illustration" aria-hidden="true">
+                <i class="fa-solid fa-water"></i
+                ><i class="fa-solid fa-gears"></i>
+              </div>
+              <div>
+                <p class="eyebrow">SMART PUMP MONITORING</p>
+                <h1>Hệ thống giám sát máy bơm thông minh</h1>
+                <p class="hero-subtitle">
+                  Giám sát · Phát hiện bất thường · Bảo vệ thiết bị
+                </p>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-danger btn-stop" id="stopPumpBtn">
+                <i class="fa-solid fa-stop"></i><span>STOP</span>
+              </button>
+              <button class="btn btn-success btn-start" id="startPumpBtn">
+                <i class="fa-solid fa-play"></i><span>START</span>
+              </button>
+              <small>STOP được ưu tiên khi cần dừng máy bơm</small>
+            </div>
+          </section>
+
+          <section class="overview-grid">
+            <div class="status-pair-grid">
+              <!-- Khung 1: Trạng thái hoạt động của máy bơm -->
+              <div class="status-card status-normal" id="pumpPowerCard">
+                <div class="status-icon" id="pumpPowerIcon">
+                  <i class="fa-solid fa-power-off"></i>
+                </div>
+                <div class="status-text">
+                  <span>Trạng thái máy bơm</span>
+                  <h2 id="pumpPowerText">Đang chờ dữ liệu</h2>
+                  <p id="pumpPowerDescription">
+                    Đang kiểm tra trạng thái vận hành động cơ.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Khung 2: Trạng thái cảnh báo bất thường -->
+              <div class="status-card status-normal" id="pumpStatusCard">
+                <div class="status-icon" id="pumpStatusIcon">
+                  <i class="fa-solid fa-check"></i>
+                </div>
+                <div class="status-text">
+                  <span>Trạng thái cảnh báo</span>
+                  <h2 id="pumpStatusText">BÌNH THƯỜNG</h2>
+                  <p id="pumpStatusDescription">
+                    Hệ thống đang kết nối với thiết bị.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-hint">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span
+                >Lệnh điều khiển được ESP32 kiểm tra điều kiện an toàn trước khi
+                thực hiện.</span
+              >
+            </div>
+          </section>
+          <section class="metrics-chart-row">
+            <div class="metric-grid" aria-label="Thông số cảm biến">
+              <article class="metric-card metric-blue">
+                <div class="metric-heading">
+                  <span class="metric-icon"
+                    ><i class="fa-solid fa-bolt"></i></span
+                  ><span>Dòng điện (I)</span>
+                </div>
+                <div class="metric-value">
+                  <strong id="currentValue">--</strong><span>A</span>
+                </div>
+                <div class="metric-foot">
+                  <span class="metric-label">INA219</span
+                  ><span class="metric-trend" id="currentTrend">—</span>
+                </div>
+                <div class="sparkline"><canvas id="currentSpark"></canvas></div>
+              </article>
+              <article class="metric-card metric-purple">
+                <div class="metric-heading">
+                  <span class="metric-icon"
+                    ><i class="fa-solid fa-plug"></i></span
+                  ><span>Điện áp (V)</span>
+                </div>
+                <div class="metric-value">
+                  <strong id="voltageValue">--</strong><span>V</span>
+                </div>
+                <div class="metric-foot">
+                  <span class="metric-label">INA219</span
+                  ><span class="metric-trend" id="voltageTrend">—</span>
+                </div>
+                <div class="sparkline"><canvas id="voltageSpark"></canvas></div>
+              </article>
+              <article class="metric-card metric-cyan">
+                <div class="metric-heading">
+                  <span class="metric-icon"
+                    ><i class="fa-solid fa-droplet"></i></span
+                  ><span>Lưu lượng (Q)</span>
+                </div>
+                <div class="metric-value">
+                  <strong id="flowValue">--</strong><span>L/phút</span>
+                </div>
+                <div class="metric-foot">
+                  <span class="metric-label">YF-S201</span
+                  ><span class="metric-trend" id="flowTrend">—</span>
+                </div>
+                <div class="sparkline"><canvas id="flowSpark"></canvas></div>
+              </article>
+              <article class="metric-card metric-orange">
+                <div class="metric-heading">
+                  <span class="metric-icon"
+                    ><i class="fa-solid fa-gauge-high"></i></span
+                  ><span>Áp suất nước (P)</span>
+                </div>
+                <div class="metric-value">
+                  <strong id="pressureValue">--</strong><span>kPa</span>
+                </div>
+                <div class="metric-foot">
+                  <span class="metric-label">MPS20N0040D + HX710B</span
+                  ><span class="metric-trend" id="pressureTrend">—</span>
+                </div>
+                <div class="sparkline">
+                  <canvas id="pressureSpark"></canvas>
+                </div>
+              </article>
+            </div>
+
+            <article class="panel chart-panel">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-icon"
+                    ><i class="fa-solid fa-chart-area"></i
+                  ></span>
+                  <h3>Biểu đồ thông số theo thời gian</h3>
+                </div>
+                <select
+                  id="chartRange"
+                  class="select-dark"
+                  aria-label="Khoảng thời gian biểu đồ"
+                >
+                  <option value="20">20 mẫu gần nhất</option>
+                  <option value="40">40 mẫu gần nhất</option>
+                  <option value="60">60 mẫu gần nhất</option>
+                </select>
+              </div>
+              <div class="chart-legend">
+                <span><i class="legend-dot blue"></i>Dòng điện (A)</span
+                ><span><i class="legend-dot cyan"></i>Lưu lượng (L/phút)</span
+                ><span><i class="legend-dot orange"></i>Áp suất (kPa)</span>
+              </div>
+              <div class="chart-wrap"><canvas id="mainChart"></canvas></div>
+            </article>
+          </section>
+
+          <!-- Hàng chứa Đánh giá trạng thái + Lịch sử cảnh báo chung 1 hàng -->
+          <section class="dashboard-bottom">
+            <article class="panel distribution-panel">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-icon cyan"
+                    ><i class="fa-solid fa-chart-pie"></i
+                  ></span>
+                  <h3>Đánh giá trạng thái</h3>
+                </div>
+              </div>
+              <div class="distribution-content">
+                <div class="donut-wrap">
+                  <canvas id="stateChart"></canvas>
+                  <strong id="normalPercent">--</strong>
+                </div>
+                <div class="distribution-legend">
+                  <div>
+                    <i class="legend-dot green"></i><span>Bình thường</span>
+                    <strong id="normalCount">0</strong>
+                  </div>
+                  <div>
+                    <i class="legend-dot yellow"></i><span>Cảnh báo</span>
+                    <strong id="warningCount">0</strong>
+                  </div>
+                  <div>
+                    <i class="legend-dot red"></i><span>Lỗi</span>
+                    <strong id="faultCount">0</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel recent-panel">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-icon warning"
+                    ><i class="fa-solid fa-bell"></i
+                  ></span>
+                  <h3>Lịch sử cảnh báo gần đây</h3>
+                </div>
+                <a class="text-link" href="alert_history.html">
+                  Xem tất cả <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+              <div class="recent-list" id="recentAlerts">
+                <div class="empty-state">
+                  <i class="fa-regular fa-clock"></i
+                  ><span>Chưa có sự kiện.</span>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Hàng riêng phía dưới cho Thông tin hệ thống -->
+          <section class="dashboard-system">
+            <article class="panel system-panel">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-icon cyan"
+                    ><i class="fa-solid fa-microchip"></i
+                  ></span>
+                  <h3>Thông tin hệ thống</h3>
+                </div>
+              </div>
+              <div class="info-list">
+                <div><span>Thiết bị</span><strong>ESP32 DevKit V1</strong></div>
+                <div>
+                  <span>MQTT / Firebase</span>
+                  <strong id="backendStatus" class="text-success"
+                    >Chưa cấu hình</strong
+                  >
+                </div>
+                <div>
+                  <span>Trạng thái Wi-Fi</span
+                  ><strong id="wifiStatus">--</strong>
+                </div>
+                <div>
+                  <span>Cập nhật gần nhất</span
+                  ><strong id="lastUpdate">--</strong>
+                </div>
+                <div>
+                  <span>Mã trạng thái AI</span><strong id="aiState">--</strong>
+                </div>
+              </div>
+            </article>
+          </section>
+          <footer class="page-footer">
+            Smart Pump Monitoring · Hệ thống giám sát và bảo vệ máy bơm nước
+          </footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
