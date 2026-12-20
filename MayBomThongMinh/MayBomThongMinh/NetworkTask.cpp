@@ -61,7 +61,7 @@ static void loadCreds() {
 static void saveCreds() {
   s_prefs.begin(NVS_NAMESPACE_WIFI, false);
   s_prefs.putString("ssid", s_ssid);                             // >>> NOTE: ghi SSID/Pass vào Flash NVS
-  s_prefs.putString("", s_pass);
+  s_prefs.putString("pass", s_pass);
   s_prefs.end();
   Serial.printf("[NET] Da luu cau hinh Wi-Fi moi vao NVS: %s\n", s_ssid.c_str());
 }
